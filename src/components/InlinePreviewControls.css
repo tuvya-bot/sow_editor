@@ -1,0 +1,148 @@
+/* InlinePreviewControls Component Styles */
+
+.inline-preview-controls {
+  /* Base positioning and layout */
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 6px;
+  
+  /* Visual styling */
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  
+  /* Smooth transitions */
+  transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+  
+  /* Prevent text selection */
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* Button base styles */
+.preview-accept-btn,
+.preview-reject-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 4px;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out;
+  font-size: 0;
+  padding: 0;
+  outline: none;
+}
+
+/* Button hover states */
+.preview-accept-btn:hover {
+  background-color: rgba(14, 165, 233, 0.1);
+}
+
+.preview-reject-btn:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* Button focus states */
+.preview-accept-btn:focus {
+  background-color: rgba(14, 165, 233, 0.1);
+  outline: 2px solid #0ea5e9;
+  outline-offset: 1px;
+}
+
+.preview-reject-btn:focus {
+  background-color: rgba(239, 68, 68, 0.1);
+  outline: 2px solid #ef4444;
+  outline-offset: 1px;
+}
+
+/* Button active states */
+.preview-accept-btn:active {
+  background-color: rgba(14, 165, 233, 0.2);
+  transform: scale(0.95);
+}
+
+.preview-reject-btn:active {
+  background-color: rgba(239, 68, 68, 0.2);
+  transform: scale(0.95);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .inline-preview-controls {
+    border-width: 2px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+  
+  .preview-accept-btn,
+  .preview-reject-btn {
+    border: 1px solid currentColor;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .inline-preview-controls {
+    transition: none;
+  }
+  
+  .preview-accept-btn,
+  .preview-reject-btn {
+    transition: none;
+  }
+  
+  .preview-accept-btn:active,
+  .preview-reject-btn:active {
+    transform: none;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .inline-preview-controls {
+    background-color: #1f2937;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Print styles */
+@media print {
+  .inline-preview-controls {
+    display: none !important;
+  }
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .inline-preview-controls {
+    gap: 6px;
+    padding: 6px;
+  }
+  
+  .preview-accept-btn,
+  .preview-reject-btn {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .preview-accept-btn,
+  .preview-reject-btn {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .inline-preview-controls {
+    gap: 8px;
+    padding: 8px;
+  }
+}

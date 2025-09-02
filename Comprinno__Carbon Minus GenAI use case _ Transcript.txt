@@ -1,0 +1,353 @@
+Comprinno<>Carbon Minus GenAI use case discussion
+Fri, Aug 8, 2025
+
+0:05 - Bhupali Tambekar
+Do we have everybody?
+
+0:12 - Bhupali Tambekar
+Let's see.
+
+0:15 - Ashok Ranadive
+Yeah, from our side, I I OK.
+
+0:27 - Bhupali Tambekar
+Let me ping her once quickly.
+
+0:32 - Bhupali Tambekar
+Yeah, she's here.
+
+0:33 - Ashok Ranadive
+She is here.
+
+0:34 - Pratibha Sharma
+Oh, there she is. In here.
+
+0:36 - Bhupali Tambekar
+Hi, good evening everyone. Hi Ashok, how are you doing?
+
+0:39 - Neha Vora
+Good, good. How are you?
+
+0:42 - Ashok Ranadive
+Good, good. Very well.
+
+0:46 - Bhupali Tambekar
+OK, I think we can and get going, right? So thank you, Ashok.
+
+0:51 - Neha Vora
+Yeah, I believe we Thank you for your time. So as I had mentioned, we wanted to discuss the RapidGenAI scope of work document that was signed, right? We have to take forward that discussion. So I believe, apart from what there was a use case, which we have already covered under the RapidGenAI program, and the new use case that you would like to discuss, correct? No, I don't think there is a new use case.
+
+1:23 - Ashok Ranadive
+It's the same thing. It's the same thing? Same use case?
+
+1:27 - Neha Vora
+Yeah, yeah, yeah, yeah. Anurag, am I right? We have not talked about, Anurag, any new use case, right?
+
+1:32 - Ashok Ranadive
+It's the same AI assistant that we are looking at. OK, it is the same one.
+
+1:39 - Bhupali Tambekar
+Yeah, AI assistant is same, but I believe the information that you are going to provide as a data source is an additional thing, right? Because earlier, we said that based on the open knowledge about the sustainability, the chatbot is expected to respond back to the queries. But, Vighneshwar, you can add something more if there is any. Vighneshwar RAO Yeah, yeah, yeah.
+
+2:04 - Ashok Ranadive
+We are looking at it from the user perspective, right? And I don't know whether you have seen our platform. It's a good idea to show you, or those who are going to work on this, the platform that we have. Kirlosker is, say, for example, one of our clients.
+
+2:33 - Ashok Ranadive
+So the application, when the user logs in, the They see all their plants in one place, in the sense that data coming from all their plants in one place. And then they can dive into one plant operation, one department's operation, and including one equipment, say a compressor, or a transformer, or a mixer, or a furnace, which is there on the plant. And they see how it is operating, what are the different operating parameters, overloading, underloading, efficiency opportunities.
+
+3:08 - Ashok Ranadive
+then maybe some condition monitoring or asset reliability type of information. So all these things are there, including picking up some data about their production and all of that. So you can understand specific energy consumption or resource consumption for a product. And we also get data around sustainability scope one, scope two. So the AI system You know, if a user logs in, their primary goal is to understand what's going on on the plant. And then I was thinking about it the last two weeks that we have been on this project, right? What kind of queries a customer can put in? So the customer may like to ask, oh, which of my equipments were underloaded less than 50% in the past one week?
+
+4:03 - Ashok Ranadive
+or which equipment had most opportunity for energy conservation. So something which is very contextual to that particular customer and their operation. That's what they would be interested in. In addition to asking general questions, oh, what is standard 140, whatever, 67, is greenhouse gas emission, which are very general questions. I don't honestly expect much of my customers to ask those kind of questions, they would be asking, actually, questions which are some way connected and relevant to their data. So the idea is, at some point in time, maybe when we start, we make it a general kind of AI assistant who just gives answers, general questions. What is energy efficiency and stuff like that? What is the ISO 50001? Whatever.
+
+4:59 - Ashok Ranadive
+some point in time its actual purpose or use would be answering contextual questions in a conversational manner about their data set which is relevant to them.
+
+5:22 - Bhupali Tambekar
+I totally agree to this that it is going to be based on the their relevant data that is what any user will be interested in just that while implementing both of this the approach will be totally different right for example if I am talking about a model that is pre-trained on sustainability and it is answering generic type of question I do not need any customer specific data to be looked into as a knowledge base right whereas when I talk about okay in my particular dashboard now tell me what are the devices where let's say average energy emission had been less than x or greater than y now it depends on the data set pertaining to that particular customer that means whole of the whatever dashboard data is there it has to be actually what I say loaded and in that context you have to give so this kind of forms a normal setup of of a RAG where you set some things up and then based on that based on that knowledge base it will try and give some information. It could be RAG or it could at times be some if these queries are like coming from some database and all the approach is again totally going to be different. We may have to use the model to convert it into some I don't know SQL type of queries and then Read information so that it can be given to the user so approach will be totally different so that way the use case is same the the implementation and everything will be little different based on the I understand that I completely understand that most likely it will be some kind of because you want to make it generic you you know at the end of the day you still want it to be generic enough that any Any user can ask those kind of questions.
+
+7:23 - Ashok Ranadive
+So you want to have some kind of generic.
+
+7:30 - Ashok Ranadive
+You don't want like model to be trained on So it will be probably something, as you said, SQL related ability to those queries. I'll send you something which came across in my inbox, which is a Google platform, Google tool called Looker.
+
+7:54 - Ashok Ranadive
+I'll send it to you. It's a 10-15 minutes video. Just take a look at it. But that is something that's very relevant here. Will have something similar.
+
+8:11 - Bhupali Tambekar
+Yeah, I made a note of it. And please share that with me or email. We'll check it out. But what we want to say is as part of current assessment SOW let's set up the first one which will be our starting point and obviously this is somewhere we want to eventually go. So then if Neha we are ready we can like have a quick walkthrough of the scope of our document and that's how we'll start. Sorry you said something.
+
+8:36 - Neha Vora
+No otherwise I was also saying that once we're done with this then we can also take up take it up in the POC under the QLC scope.
+
+8:45 - Unidentified Speaker
+Correct.
+
+8:45 - Bhupali Tambekar
+We can do that. Yeah.
+
+8:51 - Ashok Ranadive
+I just sent it to you, Mopali, and you can share it within your team. Yes, sure.
+
+8:56 - Unidentified Speaker
+Definitely.
+
+9:02 - Ashok Ranadive
+That seems to be the end goal. As a user, how am I getting benefited by this?
+
+9:13 - Ashok Ranadive
+conversational queries essentially. Very true.
+
+9:23 - Ashok Ranadive
+Something very simple like what was my big demand you know yesterday. Now if I have to as a user I have to do that I have to download yesterday's data and run maybe a query or a visual this thing that which is the highest electricity demand at what time it was.
+
+9:46 - Bhupali Tambekar
+Okay, Correct.
+
+9:57 - Ashok Ranadive
+Yeah, sure.
+
+9:57 - Neha Vora
+We can go through the SOW. Yeah, Pratibha.
+
+10:09 - Unidentified Speaker
+Let me check, just one second.
+
+10:17 - Ashok Ranadive
+So while she is bringing up, what is the different roles? Like what is Neha's role? What is Pratibha's role? Who do I connect with whom for what?
+
+10:29 - Neha Vora
+Yeah, so Ashok, basically eyeing the point of contact from the business development point of view. And Pratibha is our project manager and Mopali as you're already aware she's our CTO and Vignesh is our data analytics expert.
+
+10:46 - Bhupali Tambekar
+So Vignesh and Aditya are the ones who are like the executing hand for your SPOC it's going to be during execution your single point of contact will be Pratibha because she's the one who is taking care of the deliverables the coordination and those kind of things and Neha you know you can reach out any point in time but all in all we all are there as extended.
+
+11:31 - Pratibha Sharma
+I'll quickly move to the project requirements section. If we measure Aditya, someone wants to pick up this part. This is the general setup that we'll do for the POCs. And then we'll have some use case specific requirements added here.
+
+11:48 - Ashok Ranadive
+Pratibha, can you zoom in? I'm old. Oh, sure, sure. Yes, yes.
+
+11:51 - Pratibha Sharma
+Thank you, Pratibha.
+
+12:05 - Ashok Ranadive
+Bigmesh, are you there?
+
+12:09 - Vighneshwar Mishra
+Pratibha, I'm there, but sorry, I won't be able to give the whole walkthrough. I'm driving very good. I thought I would be reaching on time, but there's a lot of traffic. So I'm stuck. So either anyone else can take the walkthrough on technical part, Because I'm on the highway, I can't even stop. No problem.
+
+12:38 - Bhupali Tambekar
+I can fill in for him. Now you know, Ashok, we can fill in for each other at any point in time. OK, so let's go through this project requirements. The whole of this SLW document generally explains the use case and what we are trying to achieve by doing this. The purpose here is clear. We want to see the basic setup of a chatbot or AI assistant, if I may call it. And there is going to be certain Jupyter Notebook that is created to see the response of various models. And then for the same, we have to create certain things in the AWS account in terms of the We have shortlisted three models as per our initial discussion. So this is where the project requirement section talks about every single component that we are going to do within AWS. Starting from the network configuration like creating your VPC, the necessary IAM roles and since this is going to be like exposed as the API, there will be little bit configuration around the API gateway. Okay, that's the first. What is ACM configuration? ACM is about the certificate manager. So when we expose something as the API, you want to have it as a secure port 443. So it is for that. Then comes the integration with the Bedrock APIs. We have decided we will use this cloud 3.7 and a couple more models so we have to enable that in Bedra then accordingly create the necessary IAM permission role and all of this and then from the reason where we are going with cloud 3.7.
+
+14:18 - Bhupali Tambekar
+Okay so there are two three reasons why we chose this particular model so one first and foremost thing is we want to have a good conversational and that kind of an interface which has to be provided by the selected model right. So now with the initial prompt that we might say for example you are a assistant for so and so purpose you are required to collect information from this and then accordingly answer. Then we might also want to add certain simple guardrails like if the topic is not related to sustainability you have to politely refuse to share the information something of that sort or if there can be additional guardrails else as well right in terms of some competitors this thing is given and you are trying to find information I want to politely refusing I am giving you information pertaining to this topic this context something like it so all that configuration has to be done so cloud so far I mean we have done this setup for few of customers recently and we have observed that the conversational capabilities the in general the engaging kind of communication has been better with cloud. If you can show me Pratibha, what are the three models we have selected here?
+
+15:33 - Unidentified Speaker
+Sure.
+
+15:34 - Pratibha Sharma
+Or I can refer to the other document myself.
+
+15:39 - Bhupali Tambekar
+It just allow me. That's that.
+
+15:51 - Bhupali Tambekar
+Minute.
+
+16:04 - Bhupali Tambekar
+I do not know. I am not able to find. Aditya, if you can find that information for me, we would have shot it. I will quickly do that.
+
+16:11 - Pratibha Sharma
+You can continue with the other parts. Thank Okay. Thanks a lot. Okay.
+
+16:14 - Bhupali Tambekar
+So, that way we chose Claude. In general, reasoning and all that, it has been found to be very good. And we, as a part of this assessment, Ashok, we had to choose one of the NOAA models as well. Reason being, it is like comparing NOAA's performance versus Claude and versus one more model. So, that way we have selected the relevant model here. OK.
+
+16:39 - Bhupali Tambekar
+Pratibha, are you sure you are showing the right SOW because I see the references which are not for NRLI. What is this game code analyzer, generator or similar?
+
+16:51 - Bhupali Tambekar
+So this is the base setup what will look like,
+
+16:54 - Pratibha Sharma
+We have to trim this according to NRLI's use case. This is just to showcase or show that this is what the AWS setup Okay, fair enough. And the three models you asked for are Nova Pro, Claude 3.5 and Lama 4 Mavic. Okay, fair enough.
+
+17:08 - Bhupali Tambekar
+So I think we have to add that information as well. And this is not the final SOW that we are doing with the Shokyak. There is certain more operations to be performed on this.
+
+17:32 - Pratibha Sharma
+Right, right, because we were about to do the other general case and then we save some time on that. OK, sure, sure, fair enough.
+
+17:40 - Bhupali Tambekar
+OK, so then there is going to be some additional setup Ashok in terms of some like certain logging related things like CloudWatch. You have to monitor all those things and then there might be certain metrics also which we are interested in, but majorly for assessment. We'll have the SageMaker setup done where your SageMaker notebook is created, the Jupyter notebook. And based on that, we are going to make sure that we get the responses from these three models. And at the same time, there are two additional things which are part of the notebook. One is called LLM as a judge. Now, how do we want to configure it? Let's say you are expecting certain kind of responses for the given input request. So LLM as a judge model will be configured to see which responses are better matching the expectation, right? And that way also the end report that generates it is showing the comparison of these three models. And one more thing is there is something called as prompt optimizer. For example, when I am giving a particular prompt to let's say cloud 3.5 against llama, there might be certain additional optimization to be done as per the model specific things. So this prompt optimizer internally takes care of adding or removing certain things from the context and then providing it to the actual model to get the correct response. So both these things along with the end-to-end flow in the Jupyter notebook where we put our sample question, we see how the prompt is like optimized and passed on to the LLM then we see the response, it is judged against the given sample response or the quality of it is judged by the LLM as a judge model. So we will have a exclusive report, PDF report that is generated for you for all these three models And then it creates a proper response in terms of accuracy, in terms of latency response times, in terms three models and based on that you decide that okay you want to go ahead with Nova Pro or let's say Cloud and accordingly we take the next steps POC further.
+
+20:01 - Ashok Ranadive
+Okay so once you update this document please share it with me. Cloud I know, I don't know about the rest of the other We will do it from our side, we will go through the two models that you're talking about. One question, how does this affect AWS monthly billing?
+
+20:30 - Bhupali Tambekar
+Actually for this assessment part Ashok, there are many more things beyond this, just that Jupyter notebook part. The setting up Jupyter notebook and doing this assessment actually is not going to take more than one or maybe one and a half weeks time. Where your infrastructure already is up and running. But there will be some additional things at our end. For example, we have certain questionnaires that has to be filled in. If I look at the bigger goal of it, it's like AWS is also trying to collect information in terms of for what use case, what model has been fitting better and all. Because that will, I mean, I am thinking that it will also eventually act as an input for their models where they want to improvise, let's say, on NOVA. So what are the capabilities people are generally looking for? Or if it comes to code generation, what is people's preference? That kind of data also they must be generating. So the actual AWS infrastructure that is going to incur some cost is going to be for one and a half So I think we have to fill in some questionnaires about our use case, the use case detail, what are the to two weeks max and it's going to be, I believe, like in two digits, maybe some dollar. It's definitely not going to be a bigger cost because this is minimal infra that we are going to run and that too for a shorter period of time while we are with the sample queries, we are trying to see the output and just the quality of it. So per se, that cost is not going to be much. The rest of the activities the team will be doing in terms of filling in questionnaire, possibly getting some more input from you guys and obviously it will be shared with you for you to go through it again but that's what for assessment part that's how it will be and we are for now we are talking only in terms of assessment. Okay sounds good.
+
+22:30 - Neha Vora
+Okay Vignesh anything more you may want to add I mean while you are driving if there is something that I I just wanted to confirm team, in order to get started with the assessment, we will have to create the account at which we have already created, I believe, right? Yes.
+
+22:57 - Neha Vora
+We had some roadblock because of that invoicing stuff, but that's sorted out.
+
+23:01 - Unidentified Speaker
+Yeah. That's got sorted, right?
+
+23:04 - Neha Vora
+With Rahul, I think he's already All right, are we done there?
+
+23:15 - Pratibha Sharma
+Sure, so we need access to that account, Ashok, the new account that you've created.
+
+23:20 - Unidentified Speaker
+I think we already gave that. Okay, so that is even all right.
+
+23:24 - Bhupali Tambekar
+Confirm at R and then get started.
+
+23:25 - Pratibha Sharma
+Okay. As far as I know that you already have that access.
+
+23:30 - Ashok Ranadive
+If you don't, just let me know. Yeah, sure.
+
+23:33 - Pratibha Sharma
+I'll ask the team to check at their end. Else I'll just let you know on the email. Pratibha we are having the access.
+
+23:40 - Ashok Ranadive
+That's how we came to know that the thing is not working right the billing has to be changed.
+
+23:48 - Unidentified Speaker
+I think it is all sorted and we are good.
+
+23:50 - Bhupali Tambekar
+So immediate priority for us is going to be having this SOW finalized and shared with team right Pratibha? Yes. Okay and while that is being done then team can start working on the assessment part so that we get the reports and I think that is where we will know which one is the final model.
+
+24:12 - Ashok Ranadive
+Just be careful that suddenly the billing doesn't shoot up, sometimes it happens.
+
+24:18 - Bhupali Tambekar
+No, that is utmost priority and point taken. We generally set up, first thing we do is we set up the daily budget, daily usage budget and cost budget in the account so that we always have to be So, we surely will do that. Aditya already promised this on your behalf, so you have to do it today, today.
+
+24:41 - Unidentified Speaker
+We have set the budget.
+
+24:42 - Ashok Ranadive
+No, the thing is, we are not watching it every day, right? So, suddenly I have seen some... In my organization also, we were doing something and I get an email, you know, your bill has increased by like 200 dollars. No, no, don't worry.
+
+25:00 - Bhupali Tambekar
+We have to see it.
+
+25:05 - Pratibha Sharma
+Hey, just Is the assessment SOW signed or was it Okay, good.
+
+25:17 - Unidentified Speaker
+No, no.
+
+25:19 - Neha Vora
+Okay, so we'll be sharing the assessment, rapid assessment SOW first, right?
+
+25:22 - Pratibha Sharma
+Then the POC SOW.
+
+25:26 - Neha Vora
+The earlier, the one which we have rapid assessment one that is already signed Pratibha. Are you talking about that one?
+
+25:34 - Pratibha Sharma
+I was talking about that one.
+
+25:35 - Neha Vora
+That is already signed.
+
+25:36 - Pratibha Sharma
+Okay, so we have to share the POC one.
+
+25:38 - Neha Vora
+Yes, yes.
+
+25:40 - Unidentified Speaker
+Okay.
+
+25:41 - Ashok Ranadive
+Yeah, are we able to get some credits out of these exercises?
+
+25:47 - Neha Vora
+Yeah, for POC and production definitely AWS has.
+
+25:52 - Ashok Ranadive
+Because we just exhausted like this month early we exhausted our credits.
+
+26:00 - Neha Vora
+Sure, I can check with Rahul, who is your account manager, Ashok.
+
+26:04 - Ashok Ranadive
+We have to look for more credits now.
+
+26:08 - Neha Vora
+No, no, definitely. I'll speak with him.
+
+26:12 - Ashok Ranadive
+Yes, yes, absolutely, Ashok.
+
+26:16 - Neha Vora
+I understand. I'll check with Rahul and I'll let you know. All right, thanks.
+
+26:22 - Neha Vora
+I'll get back Only for the assessment part, there credits but yeah for definitely for POC and production.
+
+26:29 - Ashok Ranadive
+No but they keep having some schemes here and there you know there are some some opportunities always possible.
+
+26:36 - Neha Vora
+Yeah but that's again you know it's related to having if you have raised any funding round so depending on that any credits that you've activated which you've already availed in the past right so we have activate credits then they have what is the project specific credits if it is migration, modernization, GNI, PUC.
+
+27:02 - Ashok Ranadive
+Okay, maybe we can have a separate conversation.
+
+27:05 - Neha Vora
+Yeah, yeah, sure.
+
+27:09 - Neha Vora
+Okay, so are we good for now?
+
+27:13 - Unidentified Speaker
+I think so, from my side at least.
+
+27:15 - Neha Vora
+Bhupati, Pratima, Pratim, anything from your side?
+
+27:18 - Bhupali Tambekar
+I'm good.
+
+27:21 - Neha Vora
+Okay, great. So then let's connect again. I mean, we can get going on the...
+
+27:28 - Bhupali Tambekar
+We'll start the assessment and the POC part will be taken up after the assessment. We'll have the implementation plan and the SOW cost link, everything coming up. It's not, I mean, I should not to expect this SOW too soon to be reaching because that will involve the final solution also that we are going to implement in POC.
+
+27:49 - Unidentified Speaker
+Right.
+
+27:50 - Ashok Ranadive
+Okay. So what's the timeline like,
+
+27:53 - Pratibha Sharma
+So once we're done with the assessment, right, and we have a model finalized out of the three models that you've signed in the assessment, SOW, that is the Nova, Pro, Claude and the other one. So once we have the better accuracy for one of those models, that is the one that will be taken to the POC stage. So that it's more, so there's like a better outcome. That is how we plan to do this.
+
+28:17 - Ashok Ranadive
+Okay. Just one worry from my side, Nupali, that when we extend the use case, as I discussed in the beginning, to be able to answer contextual conversational queries from the user, we've already chosen a model.
+
+28:42 - Bhupali Tambekar
+So is that going to make a difference not really see the reason is we are going to evolve our use case also going forward right now it fair enough that we have already discussed before and so that even if at the output of this particular assessment let us say we realize that XYZ model is the one we are going ahead with okay now all three models are available in Bedrock. So there is no hard and fast this thing that if I find that for this particular question So going forward for some additional use cases not just this contextual data coming in that SQL kind and answering NOAA is good, I have to continue using NOAA. No, that's not the case. In POC, we may realize that, OK, for this SQL part and the additional two, three things that we are willing to cover, more than NOAA, this Cloud is doing better, or even 3.5, 3.7, or 4 better. Then we should be very easily moving to that, I mean switching to that. It's nothing that stops us from doing so. So there is no need to kind of worry about it. OK. All right.
+
+30:08 - Ashok Ranadive
+All right. Very good.
+
+30:11 - Bhupali Tambekar
+All right. Then I think we'll close. Thank you. Thank you.

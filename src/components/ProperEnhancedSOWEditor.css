@@ -1,0 +1,995 @@
+/* Enhanced styles that work with the original SOW editor layout */
+
+/* Enhanced Controls */
+.enhanced-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 1rem;
+}
+
+/* View Mode Toggle */
+.view-mode-toggle {
+  display: flex;
+  background: #f1f5f9;
+  border-radius: 0.5rem;
+  padding: 0.25rem;
+}
+
+.mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mode-btn:hover {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.mode-btn.active {
+  background: white;
+  color: #1e293b;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.load-template-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #d1d5db;
+  background: white;
+  color: #374151;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.load-template-btn:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+/* RAG Panel Styles */
+.rag-panel {
+  margin: 1rem;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.rag-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.rag-toggle-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  background: #3b82f6;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.rag-toggle-button:hover {
+  background: #2563eb;
+}
+
+.rag-refresh-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d1d5db;
+  background: white;
+  color: #6b7280;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.rag-refresh-button:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.rag-refresh-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rag-refresh-button .spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.rag-template-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.rag-template-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.2s;
+}
+
+.rag-template-item:hover {
+  background: #f8fafc;
+}
+
+.rag-template-item:last-child {
+  border-bottom: none;
+}
+
+.template-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.template-name {
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 0.875rem;
+}
+
+.template-description {
+  font-size: 0.75rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.template-date {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.load-template-button {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid #3b82f6;
+  background: white;
+  color: #3b82f6;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.load-template-button:hover {
+  background: #3b82f6;
+  color: white;
+}
+
+.rag-error {
+  padding: 1rem;
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  margin: 0.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.rag-loading {
+  padding: 1rem;
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.no-templates {
+  padding: 1rem;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.875rem;
+}
+
+/* Enhanced Preview Container */
+.enhanced-preview-container {
+  padding: 2rem;
+  background: white;
+  border-radius: 0.5rem;
+  border: 1px solid #e2e8f0;
+  margin: 1rem;
+  overflow-y: auto;
+  max-height: calc(100vh - 300px);
+  line-height: 1.6;
+  font-family: 'Times New Roman', serif;
+  font-size: 12pt;
+}
+
+/* SOW Document wrapper */
+.enhanced-preview-container .sow-document {
+  /* Ensure HTML content is properly rendered */
+}
+
+/* Header Styles for Markdown-style headers */
+.enhanced-preview-container .sow-h1,
+.enhanced-preview-container h1.sow-h1 {
+  font-size: 20pt;
+  font-weight: bold;
+  color: #000000;
+  margin: 1.5rem 0 1rem 0;
+  display: block;
+  border-bottom: 2px solid #000000;
+  padding-bottom: 0.5rem;
+}
+
+.enhanced-preview-container .sow-h2,
+.enhanced-preview-container h2.sow-h2 {
+  font-size: 16pt;
+  font-weight: bold;
+  color: #000000;
+  margin: 1.2rem 0 0.8rem 0;
+  display: block;
+}
+
+.enhanced-preview-container .sow-h3,
+.enhanced-preview-container h3.sow-h3 {
+  font-size: 14pt;
+  font-weight: bold;
+  color: #000000;
+  margin: 1rem 0 0.6rem 0;
+  display: block;
+}
+
+.enhanced-preview-container .sow-h4,
+.enhanced-preview-container h4.sow-h4 {
+  font-size: 13pt;
+  font-weight: bold;
+  color: #000000;
+  margin: 0.8rem 0 0.4rem 0;
+  display: block;
+}
+
+/* Original CSS Classes - Preserve exactly as they were */
+.enhanced-preview-container .c47.c160,
+.enhanced-preview-container .c47.c160.sow-title-large {
+  font-size: 18pt;
+  font-weight: bold;
+  text-align: center;
+  color: #000000;
+  margin: 1rem 0;
+  display: block;
+}
+
+.enhanced-preview-container .c47.c27,
+.enhanced-preview-container .c47.c27.sow-heading {
+  font-size: 14pt;
+  font-weight: bold;
+  color: #000000;
+  margin: 1rem 0 0.5rem 0;
+  display: block;
+}
+
+.enhanced-preview-container .c47.c92,
+.enhanced-preview-container .c47.c92.sow-section-title {
+  font-size: 13pt;
+  font-weight: bold;
+  color: #000000;
+  margin: 0.8rem 0 0.4rem 0;
+  display: block;
+}
+
+.enhanced-preview-container .c47.c73,
+.enhanced-preview-container .c47.c73.sow-table-header {
+  font-weight: bold;
+  color: #000000;
+  background: #f0f0f0;
+}
+
+.enhanced-preview-container .c73.c45,
+.enhanced-preview-container .c73.c45.sow-table-cell-highlight {
+  background: #ffff99;
+  font-weight: normal;
+}
+
+.enhanced-preview-container .c73.c45.c65 {
+  text-decoration: underline;
+  background: #ffff99;
+}
+
+.enhanced-preview-container .c47.c45.c73 {
+  background: #ffff99;
+  font-weight: bold;
+}
+
+.enhanced-preview-container .c47.c60,
+.enhanced-preview-container .c47.c60.sow-spacer {
+  height: 12pt;
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.enhanced-preview-container .c2,
+.enhanced-preview-container .c2.sow-body-text {
+  color: #000000;
+  margin: 0.2rem 0;
+  display: inline; /* Keep spans inline */
+}
+
+.enhanced-preview-container .c20,
+.enhanced-preview-container .c20.sow-list-item {
+  color: #000000;
+  margin: 0.2rem 0;
+  font-weight: bold;
+  display: inline; /* Keep spans inline for proper list formatting */
+}
+
+.enhanced-preview-container .c31,
+.enhanced-preview-container .c31.sow-paragraph {
+  color: #000000;
+  margin: 0.3rem 0;
+}
+
+.enhanced-preview-container .c56,
+.enhanced-preview-container .c56.sow-emphasis {
+  font-weight: bold;
+  color: #000000;
+}
+
+.enhanced-preview-container .c43,
+.enhanced-preview-container .c43.sow-table-data {
+  color: #000000;
+  font-weight: bold;
+}
+
+.enhanced-preview-container .c7,
+.enhanced-preview-container .c7.sow-text {
+  color: #000000;
+}
+
+.enhanced-preview-container .c7.c45,
+.enhanced-preview-container .c7.c45.sow-highlight {
+  background: #ffff99;
+  color: #000000;
+}
+
+.enhanced-preview-container .c47.c171 {
+  font-size: 14pt;
+  font-weight: bold;
+  color: #000000;
+  text-align: center;
+  margin: 1rem 0;
+  display: block;
+}
+
+/* Table styling to match original */
+.enhanced-preview-container table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 11pt;
+}
+
+.enhanced-preview-container table.c132 {
+  border: 1px solid #000000;
+}
+
+.enhanced-preview-container table th,
+.enhanced-preview-container table td {
+  border: 1px solid #000000;
+  padding: 0.3rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.enhanced-preview-container .c115,
+.enhanced-preview-container .c101,
+.enhanced-preview-container .c152,
+.enhanced-preview-container .c151,
+.enhanced-preview-container .c127,
+.enhanced-preview-container .c117 {
+  border: 1px solid #000000;
+  padding: 0.3rem 0.5rem;
+}
+
+.enhanced-preview-container .c144 {
+  background: #f0f0f0;
+  font-weight: bold;
+}
+
+.enhanced-preview-container .c4 {
+  /* Table row styling */
+}
+
+/* List styling - preserve natural list flow */
+.enhanced-preview-container ul {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.enhanced-preview-container li {
+  margin: 0.2rem 0;
+}
+
+/* Image styling */
+.enhanced-preview-container img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0.5rem 0;
+}
+
+/* Span styling - preserve inline nature and proper spacing */
+.enhanced-preview-container span {
+  /* Keep spans inline for proper text flow */
+}
+
+/* Special handling for spans that should maintain line breaks */
+.enhanced-preview-container span.c20,
+.enhanced-preview-container span.c2 {
+  /* These spans often represent list items or paragraphs in the original */
+  /* But we keep them inline to preserve the document structure */
+}
+
+/* Div styling */
+.enhanced-preview-container div {
+  margin: 0.2rem 0;
+}
+
+/* Horizontal rules */
+.enhanced-preview-container hr {
+  border: none;
+  border-top: 1px solid #000000;
+  margin: 1rem 0;
+}
+
+/* Preserve paragraph spacing */
+.enhanced-preview-container p {
+  margin: 0.3rem 0;
+}
+
+/* Colgroup and col elements */
+.enhanced-preview-container colgroup col {
+  /* Preserve column widths */
+}
+
+/* Additional specific classes that might be in the document */
+.enhanced-preview-container .c65 {
+  text-decoration: underline;
+}
+
+.enhanced-preview-container .c142 {
+  /* Additional styling if needed */
+}
+
+.enhanced-preview-container .c40 {
+  color: #666666;
+  font-style: italic;
+}
+
+.enhanced-preview-container .c3 {
+  color: #000000;
+}
+
+/* Highlight preservation - ensure highlights work properly with spans */
+.enhanced-preview-container .c45 {
+  background: #ffff99;
+}
+
+/* Ensure proper line spacing for highlighted content */
+.enhanced-preview-container span.c45 {
+  background: #ffff99;
+  /* Keep inline to preserve text flow within highlights */
+}
+
+/* List item styling that preserves bullet points and numbering */
+.enhanced-preview-container .list-number {
+  font-weight: bold;
+  margin-right: 0.5rem;
+  color: #2563eb;
+}
+
+.enhanced-preview-container .list-bullet {
+  font-weight: bold;
+  margin-right: 0.5rem;
+  color: #2563eb;
+}
+
+/* Editable Preview Mode */
+.editable-preview {
+  cursor: text;
+  outline: none;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.editable-preview:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.editable-preview:hover {
+  border-color: #e2e8f0;
+}
+
+/* Force placeholder spans to be inline */
+.enhanced-preview-container .placeholder-text {
+  display: inline !important;
+  white-space: nowrap !important;
+  background: #ffff00 !important;
+  font-weight: bold !important;
+  padding: 1px 3px !important;
+  border-radius: 2px !important;
+  margin: 0 !important;
+  line-height: inherit !important;
+}
+
+/* Target spans that contain placeholders and force them inline too */
+.enhanced-preview-container span.c31.sow-paragraph:has(.placeholder-text),
+.enhanced-preview-container span.c2.sow-body-text:has(.placeholder-text) {
+  display: inline !important;
+}
+
+/* Preserve list structure - keep these as they are */
+.enhanced-preview-container .c20.sow-list-item {
+  /* Keep original display for list items */
+}
+
+/* List item styling that preserves bullet points and numbering */
+.enhanced-preview-container .list-number {
+  font-weight: bold;
+  margin-right: 0.5rem;
+}
+
+.enhanced-preview-container .list-bullet {
+  font-weight: bold;
+  margin-right: 0.5rem;
+}
+
+/* Placeholder styling - ensure they are inline */
+.enhanced-preview-container .placeholder-text {
+  display: inline !important;
+  white-space: nowrap !important;
+  background: #ffff00 !important;
+  font-weight: bold !important;
+  padding: 1px 3px !important;
+  border-radius: 2px !important;
+  margin: 0 !important;
+}
+
+/* Fix numbered list alignment - force all list-related spans to display inline */
+.enhanced-preview-container .c20,
+.enhanced-preview-container .c2,
+.enhanced-preview-container span.c20,
+.enhanced-preview-container span.c2 {
+  display: inline !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Ensure line breaks are preserved for list structure */
+.enhanced-preview-container .c20:after,
+.enhanced-preview-container .c2:after {
+  content: "\A" !important;
+  white-space: pre !important;
+}
+
+/* Proper indentation for hierarchical lists */
+.enhanced-preview-container .c20 {
+  /* Main list items - no indentation */
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+
+.enhanced-preview-container .c2 {
+  /* Sub-list items - indented */
+  margin-left: 2rem !important;
+  padding-left: 0 !important;
+}
+
+/* Alternative approach - use CSS to create visual indentation */
+.enhanced-preview-container span.c2:before {
+  content: "    " !important; /* 4 spaces for indentation */
+  white-space: pre !important;
+}
+
+/* Ensure proper spacing between list items */
+.enhanced-preview-container .c20,
+.enhanced-preview-container .c2 {
+  display: block !important; /* Changed back to block for proper line breaks */
+  margin: 0.2rem 0 !important;
+}
+
+/* INDENTATION CLASSES - New approach */
+.enhanced-preview-container .main-list-item {
+  margin-left: 0 !important;
+  margin-bottom: 0.5rem !important;
+  display: block !important;
+  font-weight: normal !important;
+}
+
+.enhanced-preview-container .sub-list-item {
+  margin-left: 2rem !important;
+  margin-bottom: 0.5rem !important;
+  display: block !important;
+  font-weight: normal !important;
+}
+
+.enhanced-preview-container .deep-sub-item {
+  margin-left: 3rem !important;
+  margin-bottom: 0.5rem !important;
+  display: block !important;
+  font-weight: normal !important;
+}
+
+/* Force all numbered content to display properly */
+.enhanced-preview-container div[class*="list-item"] {
+  line-height: 1.4 !important;
+  color: #000000 !important;
+}
+
+/* SOW Drafting Button Styling */
+.start-sow-drafting-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+}
+
+.start-sow-drafting-btn:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+  transform: translateY(-1px);
+}
+
+.start-sow-drafting-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+}
+
+/* SOW Drafting Mode Indicator Styles */
+.sow-drafting-mode-indicator {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border: 2px solid #10b981;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
+}
+
+.sow-drafting-mode-header {
+  color: #059669;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sow-drafting-mode-info {
+  color: #374151;
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+.sow-drafting-mode-info code {
+  background: #10b981;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: monospace;
+  font-weight: bold;
+}
+
+.sow-drafting-mode-commands {
+  color: #6b7280;
+  font-size: 0.75rem;
+  font-style: italic;
+}
+
+.enhanced-preview-container .c45 {
+  background: #ffff99;
+}
+
+/* Enhanced Table Styles */
+.enhanced-preview-container table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.enhanced-preview-container table th,
+.enhanced-preview-container table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+
+.enhanced-preview-container table th,
+.enhanced-preview-container .sow-table-header {
+  background: #f8fafc;
+  font-weight: 600;
+  color: #1e293b;
+  border-bottom: 2px solid #d1d5db;
+}
+
+.enhanced-preview-container .sow-table-cell-highlight {
+  background: #fef3c7;
+  font-weight: 500;
+}
+
+.enhanced-preview-container table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.enhanced-preview-container table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Enhanced Image Styles */
+.enhanced-preview-container img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  margin: 1rem 0;
+}
+
+/* Enhanced List Styles */
+.enhanced-preview-container ul,
+.enhanced-preview-container ol {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+}
+
+.enhanced-preview-container li {
+  margin: 0.5rem 0;
+  color: #374151;
+  line-height: 1.6;
+}
+
+/* Enhanced Editor Styles */
+.slate-editor-enhanced {
+  padding: 2rem;
+  min-height: 400px;
+  outline: none;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.sow-h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 2rem 0 1rem 0;
+  border-bottom: 3px solid #3b82f6;
+  padding-bottom: 0.5rem;
+}
+
+.sow-h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 1.5rem 0 1rem 0;
+  border-bottom: 2px solid #64748b;
+  padding-bottom: 0.25rem;
+}
+
+.sow-h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #374151;
+  margin: 1.25rem 0 0.75rem 0;
+}
+
+.sow-paragraph {
+  margin: 0.75rem 0;
+  color: #374151;
+  line-height: 1.6;
+}
+
+.sow-bold {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.sow-italic {
+  font-style: italic;
+}
+
+.sow-underline {
+  text-decoration: underline;
+}
+
+.sow-image-container {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.sow-image-enhanced {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+}
+
+.sow-image-caption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: #6b7280;
+  font-style: italic;
+}
+
+/* Horizontal Rules */
+.enhanced-preview-container hr {
+  border: none;
+  border-top: 2px solid #e5e7eb;
+  margin: 2rem 0;
+}
+
+/* CSS Class Mappings for Preserved Formatting */
+.enhanced-preview-container .c47.c160 {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  color: #1e293b;
+  margin: 2rem 0;
+}
+
+.enhanced-preview-container .c47.c27 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 1.5rem 0 1rem 0;
+  border-bottom: 2px solid #3b82f6;
+  padding-bottom: 0.5rem;
+}
+
+.enhanced-preview-container .c47.c92 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 1.25rem 0 0.75rem 0;
+}
+
+.enhanced-preview-container .c47.c73 {
+  font-weight: 600;
+  color: #1e293b;
+  background: #f8fafc;
+  padding: 0.5rem;
+}
+
+.enhanced-preview-container .c73.c45 {
+  background: #fef3c7;
+  font-weight: 500;
+  padding: 0.5rem;
+}
+
+.enhanced-preview-container .c47.c60 {
+  height: 1rem;
+  display: block;
+}
+
+.enhanced-preview-container .c2 {
+  color: #374151;
+  line-height: 1.6;
+  margin: 0.5rem 0;
+}
+
+.enhanced-preview-container .c20 {
+  color: #374151;
+  margin: 0.5rem 0;
+}
+
+.enhanced-preview-container .c31 {
+  color: #374151;
+  line-height: 1.6;
+  margin: 0.75rem 0;
+}
+
+.enhanced-preview-container .c56 {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.enhanced-preview-container .c43 {
+  padding: 0.5rem;
+  border: 1px solid #d1d5db;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .enhanced-controls {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: stretch;
+  }
+  
+  .view-mode-toggle {
+    justify-content: center;
+  }
+  
+  .enhanced-preview-container {
+    padding: 1rem;
+    margin: 0.5rem;
+  }
+  
+  .slate-editor-enhanced {
+    padding: 1rem;
+  }
+  
+  .sow-title-large,
+  .enhanced-preview-container .sow-title-large {
+    font-size: 1.5rem;
+  }
+  
+  .sow-h1 {
+    font-size: 1.5rem;
+  }
+  
+  .sow-h2 {
+    font-size: 1.25rem;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .enhanced-controls,
+  .rag-panel {
+    display: none;
+  }
+  
+  .enhanced-preview-container {
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    border: none;
+  }
+}

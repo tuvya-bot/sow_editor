@@ -1,0 +1,351 @@
+/* UndoRedoControls.css */
+
+.undo-redo-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  user-select: none;
+}
+
+.controls-group {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.control-button-wrapper {
+  position: relative;
+}
+
+.control-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid #ced4da;
+  background: #fff;
+  color: #495057;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  min-width: 80px;
+  justify-content: center;
+}
+
+.control-button:hover:not(.disabled) {
+  background: #e9ecef;
+  border-color: #adb5bd;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.control-button:active:not(.disabled) {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.control-button.disabled {
+  background: #f8f9fa;
+  color: #adb5bd;
+  border-color: #e9ecef;
+  cursor: not-allowed;
+}
+
+.undo-button:hover:not(.disabled) {
+  background: #e3f2fd;
+  border-color: #2196f3;
+  color: #1976d2;
+}
+
+.redo-button:hover:not(.disabled) {
+  background: #e8f5e8;
+  border-color: #4caf50;
+  color: #388e3c;
+}
+
+.control-icon {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.control-label {
+  font-size: 13px;
+}
+
+.control-count {
+  background: #007bff;
+  color: #fff;
+  border-radius: 10px;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 18px;
+  text-align: center;
+}
+
+.undo-button .control-count {
+  background: #2196f3;
+}
+
+.redo-button .control-count {
+  background: #4caf50;
+}
+
+.control-button.disabled .control-count {
+  background: #adb5bd;
+}
+
+/* History Dropdown */
+.history-dropdown-wrapper {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  margin-top: 4px;
+  animation: fadeInUp 0.2s ease;
+}
+
+.history-dropdown {
+  background: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 280px;
+  max-width: 400px;
+  max-height: 300px;
+  overflow: hidden;
+}
+
+.history-header {
+  background: #f8f9fa;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e9ecef;
+  font-weight: 600;
+  font-size: 13px;
+  color: #495057;
+}
+
+.history-list {
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.history-empty {
+  padding: 20px;
+  text-align: center;
+  color: #6c757d;
+  font-style: italic;
+  font-size: 14px;
+}
+
+.history-entry {
+  padding: 8px 12px;
+  border-bottom: 1px solid #f8f9fa;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.history-entry:hover {
+  background: #f8f9fa;
+}
+
+.history-entry:last-child {
+  border-bottom: none;
+}
+
+.history-entry-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.history-icon {
+  font-size: 14px;
+  width: 16px;
+  text-align: center;
+}
+
+.history-description {
+  flex: 1;
+  font-size: 14px;
+  color: #495057;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-entry-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #6c757d;
+  margin-left: 24px;
+}
+
+.history-time {
+  font-weight: 500;
+}
+
+.history-user {
+  font-style: italic;
+}
+
+/* Keyboard Shortcuts */
+.keyboard-shortcuts {
+  margin-top: 4px;
+}
+
+.shortcut-hint {
+  font-size: 11px;
+  color: #6c757d;
+  text-align: center;
+  padding: 4px 8px;
+  background: #f8f9fa;
+  border-radius: 4px;
+  border: 1px solid #e9ecef;
+}
+
+.shortcut-hint kbd {
+  background: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 3px;
+  padding: 2px 4px;
+  font-size: 10px;
+  font-family: monospace;
+  color: #495057;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Compact variant */
+.undo-redo-controls.compact .control-button {
+  padding: 6px 8px;
+  min-width: 60px;
+}
+
+.undo-redo-controls.compact .control-label {
+  display: none;
+}
+
+.undo-redo-controls.compact .keyboard-shortcuts {
+  display: none;
+}
+
+/* Toolbar variant */
+.undo-redo-controls.toolbar {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.undo-redo-controls.toolbar .keyboard-shortcuts {
+  margin-top: 0;
+}
+
+/* Dark theme support */
+@media (prefers-color-scheme: dark) {
+  .control-button {
+    background: #343a40;
+    color: #f8f9fa;
+    border-color: #495057;
+  }
+
+  .control-button:hover:not(.disabled) {
+    background: #495057;
+    border-color: #6c757d;
+  }
+
+  .control-button.disabled {
+    background: #212529;
+    color: #6c757d;
+    border-color: #343a40;
+  }
+
+  .history-dropdown {
+    background: #343a40;
+    border-color: #495057;
+  }
+
+  .history-header {
+    background: #212529;
+    border-color: #343a40;
+    color: #f8f9fa;
+  }
+
+  .history-entry:hover {
+    background: #495057;
+  }
+
+  .history-description {
+    color: #f8f9fa;
+  }
+
+  .shortcut-hint {
+    background: #212529;
+    border-color: #343a40;
+    color: #adb5bd;
+  }
+
+  .shortcut-hint kbd {
+    background: #343a40;
+    border-color: #495057;
+    color: #f8f9fa;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .history-dropdown {
+    min-width: 250px;
+    max-width: 300px;
+  }
+
+  .control-button {
+    padding: 6px 8px;
+    min-width: 70px;
+  }
+
+  .control-label {
+    font-size: 12px;
+  }
+
+  .shortcut-hint {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .undo-redo-controls {
+    flex-direction: row;
+  }
+
+  .control-button {
+    flex: 1;
+    min-width: auto;
+  }
+
+  .keyboard-shortcuts {
+    display: none;
+  }
+
+  .history-dropdown {
+    min-width: 200px;
+    max-width: 250px;
+  }
+}
